@@ -1,6 +1,7 @@
 """Rebuild from an explicitly reviewed source manifest. Never pack a working consumer."""
 import hashlib
 import io
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -10,8 +11,10 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-NAME = "loam-commander-1.3.1"
+NAME = "loam-commander-1.3.2"
 MANIFEST = "REVIEWED.sha256"
+SKILL = ".apm/skills/loam-deck-building"
+ROOT_FILES = {"LICENSE", "README.md", "apm.yml", "build.py", "test.mjs", "account.test.mjs", "rate-limit.test.mjs"}
 
 
 def check(ok, message):
@@ -53,17 +56,20 @@ def verified_files():
         if name == MANIFEST:
             continue
         check(path.is_file() and name in expected, "Unexpected input: " + name)
-        check(name in {"README.md", "apm.yml", "build.py", "test.mjs", "account.test.mjs"} or
+        check(name in ROOT_FILES or
               (name.startswith(".apm/") and path.suffix in {".md", ".ts", ".mjs"}) or
-              name in {".apm/skills/loam-deck-building/scripts/account/package.json",
-                       ".apm/skills/loam-deck-building/scripts/account/package-lock.json"}, "Unsupported input")
+              name in {SKILL + "/LICENSE", SKILL + "/scripts/package.json",
+                       SKILL + "/scripts/account/package.json",
+                       SKILL + "/scripts/account/package-lock.json"}, "Unsupported input")
         check(not set(Path(name).parts).intersection({".loam", "data", "fixtures", "cache", "node_modules"}),
               "Refusing data or fixture input")
         check(path.stat().st_size <= 128 * 1024, "Oversized input")
         data = path.read_bytes()
         check(digest(data) == expected[name], "Unreviewed changes: " + name)
         files[name] = data
-    check(set(files) == set(expected) | {MANIFEST}, "Incomplete source")
+    check(set(files) == set(expected) | {MANIFEST} and ROOT_FILES <= files.keys(), "Incomplete source")
+    # APM deploys the skill directory without the repository's root license.
+    check(files.get(SKILL + "/LICENSE") == files["LICENSE"], "Missing or mismatched skill license")
     return files
 
 
@@ -97,6 +103,8 @@ def build(output):
                     check(payload[entry.filename] == data, "APM changed reviewed bytes")
                 else:
                     check(b".loam/" not in data and b"cards.json" not in data, "Unexpected metadata")
+                    if entry.filename == NAME + "/plugin.json":
+                        check(json.loads(data).get("license") == "MIT", "Missing MIT plugin license")
         source = dist / (NAME + "-source.tar.gz")
         with tarfile.open(source, "w:gz") as archive:
             for name, data in sorted(files.items()):
@@ -109,9 +117,13 @@ def build(output):
             for name, data in files.items():
                 check(archive.extractfile("loam-commander/" + name).read() == data, "Source archive mismatch")
         output.mkdir(parents=True)
+        checksums = []
         for path in [plugin, source]:
             shutil.copyfile(path, output / path.name)
-            print(digest(path.read_bytes()) + "  " + path.name)
+            checksums.append(digest(path.read_bytes()) + "  " + path.name + "\n")
+        sums = "".join(checksums)
+        (output / "SHA256SUMS").write_bytes(sums.encode("ascii"))
+        print(sums, end="")
 
 
 if __name__ == "__main__":

@@ -66,7 +66,7 @@ function mock() {
     return {status:await verify({username:user,password})?'accepted':'rejected'};
   };
   globalThis.fetch=async(url,opts)=>{
-    if(opts.redirect!=='error'||!opts.signal||opts.headers['User-Agent']!=='Loam/1.3.1')fail();
+    if(opts.redirect!=='error'||!opts.signal||opts.headers['User-Agent']!=='Loam/1.3.2')fail();
     if(url==='https://archidekt.com/api/rest-auth/login/'&&opts.method==='POST'){
       events.push('login');
       if(opts.body!==JSON.stringify({username:user,password})||opts.headers.Authorization)fail();

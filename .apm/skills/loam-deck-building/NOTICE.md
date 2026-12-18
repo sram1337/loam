@@ -1,5 +1,11 @@
-# Card data
+# License and third-party material
 
-Loam is an independent tool for Magic players. It includes no card database, official card images, or official rules corpus. Magic: The Gathering and related material belong to Wizards of the Coast. Loam is unofficial and is not endorsed by Wizards or Scryfall. Card names in explanatory prose are illustrative.
+Loam's original code is available under the [MIT License](LICENSE). Third-party content, trademarks, data and dependencies remain subject to their owners' terms. Loam grants no rights in those materials.
 
-A player can authorize a direct download from [Scryfall Bulk Data](https://scryfall.com/docs/api/bulk-data). The local cache can include Oracle text, identifiers, prices and format metadata. Keep it out of source control, releases and shared projects. Prices and legality data can go stale. This package grants no rights in third-party material.
+Loam Commander is unofficial Fan Content permitted under the [Fan Content Policy](https://company.wizards.com/en/legal/fancontentpolicy). Wizards of the Coast neither approves nor endorses it. Magic: The Gathering and portions of the material used here belong to Wizards of the Coast. © Wizards of the Coast LLC.
+
+The [deck template comparison](mtg/knowledge/command-zone-templates.md) draws on Loam's notes about episodes 151, 379 and 658 of The Command Zone by Jimmy Wong and Josh Lee Kwai. Loam is independent of The Command Zone, Scryfall, Archidekt and EDHREC.
+
+## Card data
+
+Loam ships without a card database, official images or a rules corpus. With your approval it can download [Scryfall Bulk Data](https://scryfall.com/docs/api/bulk-data) directly. The local cache can contain Oracle text, identifiers, prices and format metadata. Prices and legality can change. Keep this cache out of source control, shared projects and releases.

@@ -47,7 +47,7 @@ export async function request(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path:
   const response = await fetch(`https://archidekt.com/api/${path}`, {
     method, redirect: 'error', signal: AbortSignal.timeout(30000),
     headers: {
-      Accept: 'application/json', 'User-Agent': 'Loam/1.3.1',
+      Accept: 'application/json', 'User-Agent': 'Loam/1.3.2',
       ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
       ...(token ? { Authorization: `JWT ${token}` } : {}),
     },

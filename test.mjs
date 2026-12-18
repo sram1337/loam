@@ -10,7 +10,7 @@ const scripts = join(import.meta.dirname, ".apm", "skills", "loam-deck-building"
 const project = mkdtempSync(join(tmpdir(), "loam-synthetic-"));
 const cache = join(project, ".loam", "cards.json");
 const mock = join(project, "mock.mjs");
-const env = { ...process.env };
+const env = { ...process.env, TMP: project, TEMP: project, TMPDIR: project };
 delete env.LOAM_DECKS_DIR;
 delete env.NODE_OPTIONS;
 delete env.NODE_PATH;

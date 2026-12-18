@@ -39,7 +39,7 @@ export async function queryEdhrec(argv: string[]) {
   const sanitized = parts.map(slug).sort().join('-');
   const source = `https://json.edhrec.com/pages/${path}/${sanitized}.json`;
   const response = await fetch(source, { method: 'GET', credentials: 'omit', redirect: 'error',
-    headers: { Accept: 'application/json', 'User-Agent': 'Loam/1.3.0' } });
+    headers: { Accept: 'application/json', 'User-Agent': 'Loam/1.3.2' } });
   if (!response.ok) throw new Error(`EDHREC HTTP ${response.status}`);
   const cards = rows(await response.json());
   const meta = { source, sanitized };

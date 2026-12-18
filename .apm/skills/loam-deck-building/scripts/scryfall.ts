@@ -1,25 +1,21 @@
 /** Offline by default. Explicit live operations use anonymous public card reads. */
 import { readFileSync } from "node:fs";
-import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { loadCardDb, lookupCard, publicCard, saveCardDb, type CardEntry } from "./cards.ts";
 import { parseCardLines, priceDeck, priceNames, priceSnapshot } from "./lib/card-prices.ts";
+import { scryfallRequest } from "./lib/scryfall-rate.ts";
 
 const API = "https://api.scryfall.com";
 const BATCH_SIZE = 75;
-let nextRequest = 0;
 
 async function request(url: string, identifiers?: { name: string }[]) {
-  const start = Math.max(Date.now(), nextRequest);
-  nextRequest = start + 100;
-  if (start > Date.now()) await delay(start - Date.now());
-  const response = await fetch(url, {
+  const response = await scryfallRequest(url, () => fetch(url, {
     redirect: "error", signal: AbortSignal.timeout(180_000),
-    headers: { "User-Agent": "Loam/1.3.0", Accept: "application/json",
+    headers: { "User-Agent": "Loam/1.3.2", Accept: "application/json",
       ...(identifiers && { "Content-Type": "application/json" }) },
     ...(identifiers && { method: "POST", body: JSON.stringify({ identifiers }) }),
-  });
+  }));
   if (!response.ok) throw new Error(`Scryfall ${response.status}: ${response.statusText}`);
   return response;
 }

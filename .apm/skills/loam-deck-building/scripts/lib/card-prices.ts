@@ -45,7 +45,7 @@ async function loadJson(url: string): Promise<any> {
   lastRequest = Date.now();
   const response = await fetch(url, {
     redirect: "error",
-    headers: { "User-Agent": "Loam/1.3.0", Accept: "application/json" },
+    headers: { "User-Agent": "Loam/1.3.2", Accept: "application/json" },
   });
   if (!response.ok) throw new Error(`Archidekt ${response.status}: ${response.statusText}`);
   return response.json();

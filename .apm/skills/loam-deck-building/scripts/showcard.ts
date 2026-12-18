@@ -1,11 +1,13 @@
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { win32 } from "node:path";
+import { launchScryfallImage } from "./lib/scryfall-rate.ts";
 
+type LaunchResult = { status: number | null; error?: Error };
 type System = {
   platform: string;
   windowsRoot?: string;
   run: (file: string, args: string[], options: { shell: false; stdio: "ignore" }) =>
-    { status: number | null; error?: Error };
+    LaunchResult | Promise<LaunchResult>;
 };
 
 function opener(system: System): [string, ...string[]] {
@@ -18,10 +20,14 @@ function opener(system: System): [string, ...string[]] {
   throw new Error("System opener unavailable. Use the preview URLs manually.");
 }
 
-export function showCards(argv: string[], system: System = {
+export async function showCards(argv: string[], system: System = {
   platform: process.platform,
   windowsRoot: process.platform === "win32" ? process.env.SystemRoot : undefined,
-  run: spawnSync,
+  run: (file, args, options) => new Promise<LaunchResult>(resolve => {
+    const child = spawn(file, args, options);
+    child.once("error", error => resolve({ status: null, error }));
+    child.once("close", status => resolve({ status }));
+  }),
 }) {
   const args = [...argv];
   const open = args[0] === "--open" && args[1] === "--confirm-scryfall";
@@ -39,7 +45,8 @@ export function showCards(argv: string[], system: System = {
   if (open) {
     const [file, ...prefix] = opener(system);
     for (const [i, card] of cards.entries()) {
-      const result = system.run(file, [...prefix, card.url], { shell: false, stdio: "ignore" });
+      const result = await launchScryfallImage(() =>
+        system.run(file, [...prefix, card.url], { shell: false, stdio: "ignore" }));
       if (result.error || result.status !== 0) {
         throw new Error(`Opener failed for card ${i + 1}; earlier requests may have opened. Use preview for links.`);
       }
@@ -50,7 +57,7 @@ export function showCards(argv: string[], system: System = {
 
 if (import.meta.main) {
   try {
-    console.log(JSON.stringify(showCards(process.argv.slice(2))));
+    console.log(JSON.stringify(await showCards(process.argv.slice(2))));
   } catch (error) {
     console.log(JSON.stringify({ error: error instanceof Error ? error.message : String(error) }));
     process.exitCode = 1;
