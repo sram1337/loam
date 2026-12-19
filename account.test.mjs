@@ -66,7 +66,7 @@ function mock() {
     return {status:await verify({username:user,password})?'accepted':'rejected'};
   };
   globalThis.fetch=async(url,opts)=>{
-    if(opts.redirect!=='error'||!opts.signal||opts.headers['User-Agent']!=='Loam/1.3.2')fail();
+    if(opts.redirect!=='error'||!opts.signal||opts.headers['User-Agent']!=='Loam/1.3.3')fail();
     if(url==='https://archidekt.com/api/rest-auth/login/'&&opts.method==='POST'){
       events.push('login');
       if(opts.body!==JSON.stringify({username:user,password})||opts.headers.Authorization)fail();
@@ -141,6 +141,10 @@ test('Archidekt setup, returning user, protected reads and exact write consent',
     run(cmd,'connect --invalid','invalid','',2);
     assert.equal(run(read,'get 123','anonymous','deck').id,123);
     assert.equal(run(read,'get 123 --auth-vault','private','entry,read,login,deck').id,123);
+    const publicReview=run('scorecard.ts','--archidekt 123 --live','anonymous','deck');
+    const privateReview=run('scorecard.ts','--archidekt 123 --live --auth-vault','private','entry,read,login,deck');
+    assert.equal(publicReview.source,'archidekt');
+    assert.deepEqual(privateReview,publicReview);
     for (const operation of ['get other --auth-vault','sync folder --auth-vault','cache 123 --auth-vault'])
       run(read,operation,'bad','',1);
     assert.equal(run(create,'Synthetic --dry-run','preview','').dryRun,true);

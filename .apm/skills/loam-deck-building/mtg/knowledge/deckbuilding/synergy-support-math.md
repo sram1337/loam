@@ -1,7 +1,10 @@
-# Synergy support math
+# Synergy Support Math
 
-For a library of `N` cards, `n` draws without replacement and `K` hits, the chance of missing all hits is `M(K) = C(N−K,n) / C(N,n)`. The expected number `nK/N` is not a probability. For disjoint groups of sizes `A` and `B`, the chance of seeing at least one of each is `1 − M(A) − M(B) + M(A+B)`, not the product of the marginal probabilities.
+Humans are bad at estimating how often synergy packages come together. Use this as a gut check:
 
-Example: 6 enablers and 4 payoffs in 99; first 15 cards, no mulligans or selection. About **30.2%** contain both kinds, **52.1%** just one kind, and **17.7%** neither. This tests drawing, not casting or surviving. A card in the command zone doesn't belong in the sample; an overlapping card may be unable to do both jobs. Model those cases separately.
+- **6 enablers + 4 payoffs** in 99, disjoint, no selection. Over 15 draws about 30.2% see both kinds, 52.1% see only one and the rest see neither. Recalculate for your library using the [portable checks](../cross-checks.md).
+- **A synergy package needs ~12+ total cards** (enablers + payoffs combined) to reliably co-occur, OR the deck needs high draw/filtering density to compensate.
+- **Amplifier cards** (cards that multiply value when a condition is met) need that condition met consistently to justify inclusion. If the condition requires commander + specific board state, the math gets ugly fast.
+- **The parlay trap:** Multiple specific things lining up at the same time is always less likely than it feels. If a card needs your commander alive AND 3 creatures AND an untap step, calculate the probability — don't assume it.
 
-Use [RESEARCH.md](../../../RESEARCH.md) to calculate odds for the actual deck. Compare adding a scarce payoff with adding another enabler. Can a stranded piece contribute alone? If the plan also needs a commander, several creatures and an untap, state those extra conditions rather than quoting the draw probability as a success rate.
+**Rule of thumb:** If a sub-theme has fewer than 8 total cards supporting it, either bulk it up or cut it. Orphan synergies create dead draws.

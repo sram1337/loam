@@ -1,8 +1,10 @@
 # Commander research
 
-Keep the project as cwd. Substitute the selected skill's absolute path in these Node 24 commands. Both helpers print JSON and write no files.
+Keep the project as cwd. Substitute the selected skill's absolute path in these Node 24 commands. Use [approved web research and primary sources](RULES.md) if needed.
 
 ## Draw odds and coupled category density (CDA)
+
+For an engine with coupled categories follow [the full analysis](CDA.md), including both original essays. The numerical helper handles disjoint groups.
 
 Reopen the deck. Count **copies**, excluding commanders in the command zone and all reserves. Set `N` to the actual library size (usually 99, or 98 for two commanders), `K` to qualifying copies, `n` to cards seen and `k` to the threshold. Use nonnegative integers, `1 ≤ N ≤ 100`, `K,n ≤ N`. For a seven-card opener plus one draw each turn in multiplayer, turn six means 13 seen. Assume random draws without replacement, no mulligans, tutors or extra draws. For a reveal effect, use remaining library and hits, and only the number revealed.
 
@@ -18,7 +20,7 @@ Trace the loop from [card text](CARDS.md): what supplies fuel, spends it, and re
 
 ## Rules affecting a line of play
 
-Read each card's Oracle text and establish turn, zones, choices and stack order. Ask for the player's official Magic Comprehensive Rules text file or Wizards URL. Open only that supplied source, with permission for a web read; record the effective date. In a text editor search `^903\.` in regex mode for Commander, or search the keyword and follow the glossary references into the numbered body. Check adjacent subrules and exceptions: priority 117, triggers 603, resolution 608, replacements 614, keywords 702, state-based actions 704. For a commander dying, compare the graveyard and command-zone steps in 903.9 before deciding whether a dies ability triggers.
+Read [the rules procedure](RULES.md). Use the official edition and the installed local search helper for authorized text. For a missing source, use the approved host tool or ask for an excerpt.
 
 Cite the edition, exact subrule and consequence for the deck. Quote only the relevant fragment. If the source is unavailable or outdated, flag what remains unverified. No rules file is bundled.
 

@@ -62,7 +62,7 @@ function savedLine({ name, quantity, card }: Main, hint: Selection) {
 }
 
 /** Only unpinned rows qualify for a general estimate. Never substitute one for a missing quote. */
-export function localPrices({ main, total }: Analysis) {
+export function localPrices({ main, total }: Pick<Analysis, "main" | "total">) {
   if (!main.length) return summarize([], "No main cards", [], "No price lookup");
   const estimates: string[] = [], missing: string[] = [];
   const lines: PriceRow[] = [];

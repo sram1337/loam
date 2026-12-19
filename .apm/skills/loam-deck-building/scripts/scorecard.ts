@@ -1,5 +1,8 @@
-/** Local CZ658 advisory scorecard. Category assignments and front-face land counts are distinct. */
-import { analysisInput, copies, isCli, reportError, type Analysis } from "./lib/deck-analysis.ts";
+/** Offline by default. A network read requires a distinct, explicit CLI mode. */
+import { analysisInput, analyzeZones, copies, isCli, reportError, type Analysis } from "./lib/deck-analysis.ts";
+import { decimal, cli } from "./lib/archidekt.ts";
+import { getDeck } from "./archidekt-read.ts";
+import { partitionArchidektCards } from "./lib/archidekt-zones.ts";
 import { localPrices, priceBreakdown } from "./lib/deck-budget.ts";
 import { legacyReserves } from "./lib/local-deck.ts";
 
@@ -96,7 +99,7 @@ function statusRating(count: number, target: number): string {
   return "great";
 }
 
-export function categorize({ main }: Analysis) {
+export function categorize({ main }: Pick<Analysis, "main">) {
   type Entry = { name: string; quantity: number; oracleText: string; manaCost: string; typeLine: string };
   const buckets: Record<string, Entry[]> = Object.fromEntries(
     [...Object.keys(CZ658_TARGETS), "uncategorized"].map(k => [k, []])
@@ -131,15 +134,32 @@ export function categorize({ main }: Analysis) {
 
 export function scoreDeck(identifier: string) {
   const deck = analysisInput(identifier);
-  const pricing = localPrices(deck);
   const extra = legacyReserves(deck.dir, deck.rows);
+  return report(identifier, deck.deckId, deck, extra, "local");
+}
+
+export async function scoreOnline(id: string, useVault = false) {
+  decimal(id); // Reject URLs, arbitrary hosts and malformed IDs before any access.
+  const token = useVault ? await (await import("./lib/archidekt-write.ts")).login() : undefined;
+  const fresh = await getDeck(id, token);
+  const rows = [...fresh.cards, ...fresh.sideboard, ...fresh.maybeboard, ...fresh.excluded];
+  const deck = analyzeZones(partitionArchidektCards(rows, fresh.categories));
+  return report(id, id, deck, { maybeboard: [], sideboard: [] }, "archidekt");
+}
+
+function report(identifier: string, deckId: string | null, deck: ReturnType<typeof analyzeZones>,
+                extra: ReturnType<typeof legacyReserves>, source: "archidekt" | "local") {
+  const pricing = localPrices(deck);
   const maybeboard = [...deck.maybeboard, ...extra.maybeboard];
   const commanders = deck.main.filter(c => c.commander).map(c => c.name);
   return {
-    deck_id: deck.deckId, deck: identifier, commander: commanders[0] ?? null, commanders, total_cards: deck.total,
-    maybeboard_count: copies(maybeboard), maybeboard, excluded_count: copies(deck.excluded),
+    source, deck_id: deckId, deck: identifier, commander: commanders[0] ?? null, commanders, total_cards: deck.total,
+    maybeboard_count: copies(maybeboard),
+    maybeboard: source === "local" ? maybeboard : maybeboard.map(({ name, quantity }) => ({ name, quantity })),
+    excluded_count: copies(deck.excluded),
     sideboard_count: copies([...deck.sideboard, ...extra.sideboard]),
-    price_source: pricing.price_source, printing_policy: pricing.printing_policy,
+    price_source: source === "local" ? pricing.price_source : "Archidekt response, selected printing quotes may be stale",
+    printing_policy: pricing.printing_policy,
     basics_excluded: pricing.basics_excluded, total_is_partial: pricing.total_is_partial,
     ...priceBreakdown(pricing.cards), excluded_basic_lands: pricing.excluded_basic_lands, cards_with_price: pricing.cards_with_price,
     price_excluded_count: pricing.price_excluded_count, price_excluded: pricing.price_excluded,
@@ -156,8 +176,16 @@ export function scoreDeck(identifier: string) {
 }
 
 if (import.meta.main ?? isCli(import.meta.url)) {
-  try {
-    if (process.argv.length !== 3) throw new Error("Usage: scorecard.ts <local-folder-or-id>");
-    console.log(JSON.stringify(scoreDeck(process.argv[2]), null, 2));
-  } catch (err) { reportError(err); }
+  const args = process.argv.slice(2);
+  if (args[0] === "--archidekt" && args[2] === "--live" &&
+      (args.length === 3 || (args.length === 4 && args[3] === "--auth-vault"))) {
+    await cli(() => scoreOnline(args[1], args.length === 4));
+  } else {
+    try {
+      if (args.length !== 1 || args[0].startsWith("--")) {
+        throw new Error("Usage: scorecard.ts <local-folder-or-id> | --archidekt ID --live [--auth-vault]");
+      }
+      console.log(JSON.stringify(scoreDeck(args[0]), null, 2));
+    } catch (err) { reportError(err); }
+  }
 }

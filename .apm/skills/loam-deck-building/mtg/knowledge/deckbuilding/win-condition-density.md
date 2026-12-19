@@ -1,9 +1,9 @@
-# Win condition density
+# Win Condition Density
 
-Compare **8–12 threats** only when threats form a distinct midrange package. A combat deck may turn most of its creatures into damage; a compact combo deck may rely on access to just a few pieces. Count routes and redundancy rather than inflating the number of tagged finishers.
-
-- **Explicit:** A finisher that converts an existing board or mana surplus. Specify the required board and what the effect adds.
-- **Emergent:** A repeatable resource advantage that becomes a clock. Show how it pushes damage through blockers or converts resources into a win. Drawing extra cards alone doesn't close the game.
-- **Alternative:** Read the actual win condition, timing, required state and interaction windows. Check whether it is still met on resolution.
-
-After a key piece is exiled, identify the next credible win. If the plan uses the commander, include the cost and time to redeploy it.
+- **8–12 threats/win conditions** — but the range depends on how you win. A Thassa's Oracle combo deck with tutors needs only 3-4 dedicated win pieces because the rest of the deck finds them. An Aurelia aggro deck's entire creature suite IS the win condition — 20+ cards contribute to closing the game, so a separate "wincon" count is misleading. The 8-12 number is most useful for midrange decks where threats are a distinct category from the engine.
+- **Types of win conditions:**
+  - **Explicit:** Combo pieces, Craterhoof Behemoth, Torment of Hailfire, Thassa's Oracle
+  - **Emergent:** Board states that naturally overwhelm (token armies, value engines that snowball)
+  - **Alternative:** Lab Man effects, Felidar Sovereign, Revel in Riches
+- **Your commander counts** if it's a payoff/win-con. But don't rely solely on it.
+- **Redundancy:** If your win condition is a combo, have 2–3 ways to assemble it, or backup win conditions for when pieces get exiled.

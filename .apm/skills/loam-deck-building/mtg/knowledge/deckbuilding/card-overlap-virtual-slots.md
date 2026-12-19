@@ -1,5 +1,9 @@
-# Card overlap: virtual slots
+# Card Overlap: Virtual Extra Slots
 
-One body that accelerates mana and triggers a creature engine can advance two plans in one slot. Count it in each material role but only once in the physical list. Avoid extra labels for incidental keywords or effects that rarely matter.
-
-Distinguish simultaneous benefits from optional modes. A spell that either removes a target or draws cards offers flexibility; using it for one purpose can leave the other unmet. A mana creature cannot both tap to pay for an anthem and attack while tapped. Compare the floor of a flexible card with a specialist at the exact turn the role is needed.
+- A card that serves two categories effectively creates a virtual extra slot in your deck.
+- **Examples:**
+  - Swords to Plowshares: Targeted disruption + low-curve play
+  - Beast Whisperer: Card advantage + creature synergy
+  - Cultivate: Ramp + color fixing + land drop insurance
+- **Actively seek overlap.** When choosing between two cards, prefer the one that checks more boxes.
+- **Don't force overlap.** A card that does two things poorly is worse than a card that does one thing well.

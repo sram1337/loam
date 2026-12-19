@@ -1,7 +1,8 @@
-# Mana base and land count
+# Mana Base
 
-Compare the [38-land reference](../command-zone-templates.md) with one extra or one fewer land when no target is fixed. Check opening keeps, mulligans spent finding mana and the chance of hitting the drop that matters. A land-heavy draw engine may still want every land drop to cast what it draws. A two-mana accelerator doesn't fix a one-land hand by itself.
-
-- For `{W}{W}` list sources that can make white by the target turn. A tapped land drawn that turn may be too late; drawing two sources isn't the same as having usable mana. Check timing, life costs, fetch targets, conditional lands and colored activation costs.
-- A modal spell-land offers a choice, not both resources. Separate front-face lands from optional backs. A permanent that transforms later cannot be the opening land drop.
-- A colorless utility land competes with fixing. For a multicolor deck, inspect the turn with the tightest simultaneous color requirements before assigning that slot.
+- **39 lands** is a conservative starting point. The [#658 comparison](../command-zone-templates.md) uses 38. Test both with the actual curve.
+- **Ramp counts as virtual lands** but doesn't replace them. Ramp without lands to back it up leads to flood-or-screw games.
+- **Color fixing priority:** In 2-color, it's easy. In 3+ colors, prioritize lands that enter untapped and produce multiple colors. Fetch lands + dual-type lands (shocks, triomes) are the most efficient fixing.
+- **Utility lands are free synergy.** Every deck should consider: Command Tower, Reliquary Tower, War Room, Rogue's Passage, and color-specific utility lands.
+- Count untapped colored sources by the turn of the target play. For a cost of {W}{W}, count distinct ways to make both white mana at once. Check [draw odds](../../../RESEARCH.md) and account for conditional sources.
+- **Land count and mulligan policy are coupled.** Running 28 lands means all your mulligans are spent finding lands. Running 40 means mulligans filter for impactful nonland plays. High-draw commanders need MORE lands, not fewer — they need lands to cast the spells they're drawing into.

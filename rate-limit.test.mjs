@@ -49,7 +49,7 @@ test("100 exact names yield two paced POSTs of 75 and 25", async t => {
     times.push(Date.now());
     assert.equal(url, api + "/cards/collection");
     assert.equal(options.method, "POST");
-    assert.equal(options.headers["User-Agent"], "Loam/1.3.2");
+    assert.equal(options.headers["User-Agent"], "Loam/1.3.3");
     assert.equal(options.headers.Accept, "application/json");
     assert.equal(options.redirect, "error");
     const { identifiers } = JSON.parse(options.body);
@@ -82,7 +82,7 @@ test("concurrent CLI searches and named reads share one schedule", async t => {
   assert.ok(gaps.every(ms => ms >= 500));
 });
 
-test("manual image handoffs are paced and respect the general API interval", async t => {
+test("requested image handoffs are paced and respect the general API interval", async t => {
   const times = [];
   const system = { platform: "linux", run(file, args, options) {
     times.push(Date.now());
@@ -98,6 +98,27 @@ test("manual image handoffs are paced and respect the general API interval", asy
   t.diagnostic(`general interval ${times[0] - first} ms, image interval ${times[1] - times[0]} ms`);
   assert.ok(times[0] - first >= 100);
   assert.ok(times[1] - times[0] >= 500);
+});
+
+test("one approved synthetic image handoff on Windows and macOS, with no retry on failure", async () => {
+  const value = "Synthetic A & B";
+  const expected = api + "/cards/named?exact=Synthetic%20A%20%26%20B&format=image&version=large";
+  for (const platform of ["win32", "darwin"]) {
+    const calls = [];
+    const system = { platform, windowsRoot: "C:\\Windows", run(file, args, options) {
+      calls.push({file,args,options});
+      return {status:platform === "win32" ? 0 : 1};
+    }};
+    assert.equal((await showCards(["--",value], system)).mode,"preview");
+    assert.equal(calls.length,0);
+    const handoff=showCards([...open,value],system);
+    if (platform==="win32") assert.equal((await handoff).mode,"open");
+    else await assert.rejects(handoff,/Opener failed/);
+    assert.equal(calls.length,1);
+    assert.equal(calls[0].options.shell,false);
+    assert.equal(calls[0].file,platform==="win32" ? "C:\\Windows\\System32\\rundll32.exe" : "/usr/bin/open");
+    assert.deepEqual(calls[0].args,platform==="win32" ? ["C:\\Windows\\System32\\url.dll,FileProtocolHandler",expected] : [expected]);
+  }
 });
 
 function beforeRename(t, hook) {

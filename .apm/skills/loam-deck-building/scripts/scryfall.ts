@@ -12,7 +12,7 @@ const BATCH_SIZE = 75;
 async function request(url: string, identifiers?: { name: string }[]) {
   const response = await scryfallRequest(url, () => fetch(url, {
     redirect: "error", signal: AbortSignal.timeout(180_000),
-    headers: { "User-Agent": "Loam/1.3.2", Accept: "application/json",
+    headers: { "User-Agent": "Loam/1.3.3", Accept: "application/json",
       ...(identifiers && { "Content-Type": "application/json" }) },
     ...(identifiers && { method: "POST", body: JSON.stringify({ identifiers }) }),
   }));

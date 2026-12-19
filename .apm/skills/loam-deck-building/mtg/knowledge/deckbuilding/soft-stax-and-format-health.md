@@ -1,10 +1,11 @@
-# Pressure and table fit
+# Soft Stax & Format Health
 
-Check the table's tolerance for resource denial before building around it. Compare effects by who can still act, whether they can remove the restriction, and how the deck will end the game.
+Stax isn't uniquely evil — board wipes, graveyard hate, and Teferi's Protection all deny player agency. The format needs more *soft* answers: pressure without lockout.
 
-- **Tax:** Additional costs can disrupt multi-spell turns and also strand a player already short on mana. Test your own curve under the same tax.
-- **Life pressure:** Paying life for actions changes the clock; check whether lifegain or prevention negates it.
-- **Partial resets:** Identify who selects what remains and who rebuilds fastest. Leaving some permanents isn't a guarantee of a playable recovery.
-- **Spell limits:** Count how the restriction affects both the opposing sequence and your own engine. A second restriction may combine with the first to leave no useful action.
+- **Tax effects** (Thorn of Amethyst, Thalia): Make spells more expensive. Disproportionately hit players who are ahead and casting more spells. Reasonable to break parity on.
+- **Slug effects** (Liesa, Ruric Thar, Mage Bane Lizard): Force opponents to pay life for their game actions. Preserves agency — they *can* still do things, it just costs them. Creates interesting decisions about when to commit.
+- **Incomplete wipes** (Cataclysmic Gearhulk, Keldon Firebombers): Let players keep something. Punish overextension without resetting to zero. Players retain agency over what to save.
+- **Pinpoint hate** (Emperor of Bones, targeted exile): Surgical answers to specific strategies instead of nuclear options. Endurance shuffling a graveyard back is far less devastating than Rest in Peace.
+- **Rule of Law effects**: Cap spells per turn. Hit combo and storm hard, barely affect fair decks. Symmetrical, so the player running them must build around the constraint.
 
-Compare a narrower answer to the actual threat before adding a broad restriction.
+**Why this matters for deckbuilding:** Including soft stax in aggressive and midrange decks creates a "stax-aggro blend" that pressures opponents' decision-making without fully locking them out. A format with more soft pressure encourages more resilient, interactive decks — and that makes games better for everyone.

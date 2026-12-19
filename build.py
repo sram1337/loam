@@ -11,10 +11,10 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-NAME = "loam-commander-1.3.2"
+NAME = "loam-commander-1.3.3"
 MANIFEST = "REVIEWED.sha256"
 SKILL = ".apm/skills/loam-deck-building"
-ROOT_FILES = {"LICENSE", "README.md", "apm.yml", "build.py", "test.mjs", "account.test.mjs", "rate-limit.test.mjs"}
+ROOT_FILES = {"LICENSE", "README.md", "apm.yml", "build.py", "test.mjs", "account.test.mjs", "rate-limit.test.mjs", "alignment.test.mjs", "coverage.mjs"}
 
 
 def check(ok, message):

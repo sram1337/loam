@@ -1,11 +1,11 @@
-# Card evaluation framework
+# Card Evaluation Framework
 
-1. Which part of the plan does this card advance? Explain any unusual inclusion before proposing a cut.
-2. What's the floor with no synergy, an opposing answer or a late draw?
-3. What's the ceiling with support that's actually likely to be present?
-4. Which roles overlap? Must they compete for a resource, target or mode?
-5. Which alternative does the job sooner or at less opportunity cost? What would it lose?
-6. Does the card provide immediate value or need to survive a turn cycle?
-7. Would another copy of this job improve consistency or crowd out the other half of the engine?
+When considering a card for your deck, ask:
 
-Repeat for being ahead, behind, at parity and drawing off the top. A specialist may be justified if the deck can find or discard it when appropriate.
+1. **Does it advance your game plan?** If you have to explain why it's in the deck, it probably shouldn't be.
+2. **What's the floor?** How bad is it in the worst case? (No synergy, opponent has interaction, drawn late)
+3. **What's the ceiling?** How amazing is it when everything goes right?
+4. **Does it serve multiple functions?** Cards that overlap categories (ramp + synergy, removal + threat) are premium.
+5. **Mana efficiency?** Compare to alternatives that do similar things. Cheaper is almost always better.
+6. **Resilience?** Does it provide value immediately (ETB)? Or does it need to survive a turn cycle?
+7. **Redundancy?** Do you already have too many cards doing this exact thing?

@@ -15,8 +15,13 @@ export function analysisInput(input: string) {
   const rows = readDeck(decksDir, id);
   const dir = localDeckDir(decksDir, id);
   const zones = localZones(dir, rows);
-  const priceExcluded = new Set(zones.priceExcluded);
   const deckId = optionalText(join(dir, ".archidekt-id"))?.trim() ?? null;
+  return { ...analyzeZones(zones), id, deckId, dir, rows };
+}
+
+/** Either a saved list or a fresh service response. Never combine the two. */
+export function analyzeZones(zones: ReturnType<typeof localZones>) {
+  const priceExcluded = new Set(zones.priceExcluded);
   const db = loadCardDb();
   const main = zones.main.map(row => {
     const name = row.name.trim();
@@ -24,7 +29,7 @@ export function analysisInput(input: string) {
     return { row, name, card, quantity: row.quantity, priceExcluded: priceExcluded.has(row),
       commander: row.categories.some(cat => cat.trim().toLowerCase() === "commander") };
   });
-  return { ...zones, main, id, deckId, dir, rows, total: copies(main) };
+  return { ...zones, main, total: copies(main) };
 }
 
 export type Analysis = ReturnType<typeof analysisInput>;

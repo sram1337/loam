@@ -4,6 +4,10 @@ Stay in the player's project. In every example substitute the actual absolute sk
 
 ## Understand the job
 
+Use [the session flow](SESSION.md) for a build, review, or close. Keep the answer as short as the request allows. Follow [card viewing](VIEW.md) directly for image requests.
+
+For an Archidekt URL or ID, distinguish “open the page”, “review the online deck” and “reopen my local list”. A bare link needs one intake question. For a review of the service version, get the [required read approval](ARCHIDEKT.md) and use the online scorecard. Do not run the local scorecard on its ID or URL as a substitute. If the read fails or is declined, report that gap and offer a supplied export or a clearly labeled local review. Never sync to answer a read-only question.
+
 - A question gets a direct answer. No goal yet? Ask “Existing deck or new build?” For a bare list or link ask “What would you like to do with this deck?” One question at a time, only when needed. Offline, ask for a local export instead of fetching a URL.
 - Fix a symptom at the turn it occurs. For example, if aggression is the problem, compare the first blocker and first usable answer against the turn damage becomes unmanageable. Don't redesign a deck to answer a swap question.
 - For a new build, record the player's choices and restrictions as you go. Use [BUILD.md](BUILD.md) for the plan and role tags; consult [CARDS.md](CARDS.md) before evaluating specific cards. Distinguish a proposal from an approved change. A list request without a save request can be answered in the conversation: check against the snapshot, sum main copies, show play notes, and identify unrun file checks. Never create a deck just to run a report.
@@ -98,7 +102,7 @@ Queries show main only, with no enrichment. Missing fields need separate lookup.
 
 ## 4. Review notes, then bind
 
-On each saved revision, even when the swap seems functionally identical, check drift before trusting the primer. Review actual text, game plan, role counts, named synergies, costs, weaknesses and win lines against the current main. Recheck after an extended strategy discussion. Inspect `hash_status` **and** `stale_refs` separately. The SHA-1 covers sorted `quantity name` rows in `decklist.json`, including embedded reserves and excluded rows, not category flags, labels, IDs, prose or separate legacy files. A reorder or metadata-only change can leave it unchanged. The reference scan is heuristic: it can miss plain text, misread a bold heading, or accept a reference to a card now only in reserve or excluded from main.
+On each saved revision, even when the swap seems functionally identical, check drift before trusting the primer. Review actual text, game plan, role counts, named synergies, costs, weaknesses and win lines against the current main. After three exchanges about swaps or strategy, reread the primer and flag anything stale. Inspect `hash_status` **and** `stale_refs` separately. The SHA-1 covers sorted `quantity name` rows in `decklist.json`, including embedded reserves and excluded rows, not category flags, labels, IDs, prose or separate legacy files. A reorder or metadata-only change can leave it unchanged. The reference scan is heuristic: it can miss plain text, misread a bold heading, or accept a reference to a card now only in reserve or excluded from main.
 
 For a primer's claimed themes, use [THEMES.md](THEMES.md) to compare section references with library support using `theme-weights.ts`. Use `lint-primers.ts` for an explicitly requested batch audit only when its whole scope is authorized. Inspect each result: a missing binding can be reported even on a successful exit. Neither helper replaces reading the current list and prose, checking drift or reviewing before binding.
 
@@ -127,7 +131,7 @@ Require `match` **and** no stale references. Binding records review in primer fr
 
 ## 5. Close the session
 
-Report changed paths, actual additions/cuts, totals, caveats and next test. For an authorized session wrap, verify and bind the current reviewed revision this session, recheck drift, then use:
+Use the [session reflection](SESSION.md) to identify missed evidence, unverified math or a corrected assumption. Report changed paths, actual additions/cuts, totals, caveats and next test. For an authorized session wrap, verify and bind the current reviewed revision this session, recheck drift, then use:
 
 ```sh
 node "/absolute/path/to/loam-deck-building/scripts/deck.ts" wrap "Sample Build" --reviewed
